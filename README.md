@@ -400,8 +400,8 @@ and [`lib/core/config/router/README.md`](lib/core/config/router/README.md).
 ## 🚚 CI/CD (GitHub Actions)
 
 **This repo runs checks only:** the tests, and a web build that isn't published.
-The release and Tolgee sync workflows below are WeBuddhist's and are disabled in
-this repo's GitHub Actions settings. Keep them off. Samye Practice needs its own
+The release and Tolgee sync workflows below are WeBuddhist's: their jobs run only
+in WeBuddhist's repo, and they are also disabled in this repo's settings. Samye Practice needs its own
 store listing and release workflow before it can ship.
 
 | Workflow | Trigger | What it does |
