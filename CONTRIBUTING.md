@@ -27,9 +27,9 @@ and merge it with a merge commit, not a squash, so the next update merges cleanl
 ## Releases
 
 This app has no release workflow of its own yet. The **Release** and **Tolgee
-Sync** workflows here are WeBuddhist's, and they are disabled in this repo's
-GitHub Actions settings. Keep them off: with Release on, a push to `main` starts
-the workflow that publishes WeBuddhist's app.
+Sync** workflows here are WeBuddhist's: their jobs run only in WeBuddhist's repo,
+and they are also disabled in this repo's GitHub Actions settings. Keep them off.
+Merging to `main` publishes nothing.
 
 The rest of this page is how **WeBuddhist** releases, kept as the model for ours.
 
