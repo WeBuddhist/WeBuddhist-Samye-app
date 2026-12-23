@@ -1,4 +1,37 @@
-# Contributing
+# Contributing to Samye Practice
+
+## Branches
+
+- Branch from `develop` and open every pull request to `develop`, never to
+  `main`.
+- `main` changes only by merging `develop` into it.
+- A new feature goes behind its own `BRAND_FEATURE_*` switch, off for WeBuddhist
+  ([AGENTS.md](AGENTS.md#brands)), so it can be offered to the WeBuddhist app too.
+
+## Pulling updates from WeBuddhist
+
+WeBuddhist's fixes and features arrive by merging its `develop` into ours:
+
+```sh
+git remote add upstream https://github.com/WeBuddhist/WeBuddhist-app.git   # once
+git fetch upstream
+git switch develop && git pull
+git switch -c chore/pull-webuddhist
+git merge upstream/develop
+git push -u origin chore/pull-webuddhist
+```
+
+Open the pull request to this repo's `develop` (GitHub may suggest WeBuddhist's),
+and merge it with a merge commit, not a squash, so the next update merges cleanly.
+
+## Releases
+
+This app has no release workflow of its own yet. The **Release** and **Tolgee
+Sync** workflows here are WeBuddhist's, and they are disabled in this repo's
+GitHub Actions settings. Keep them off: with Release on, a push to `main` starts
+the workflow that publishes WeBuddhist's app.
+
+The rest of this page is how **WeBuddhist** releases, kept as the model for ours.
 
 ## Versioning (automatic — don't edit the version by hand)
 
@@ -12,7 +45,7 @@ CI bumps the app version from your **commit messages** / **branch names**:
 
 **No convention → patch.** That's the only rule you need.
 
-### How a change reaches users
+### How a change reaches WeBuddhist's users
 
 There is one app, `org.pecha.app`. Which server a build talks to is picked by
 its entry file (always `--flavor prod`):
