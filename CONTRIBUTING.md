@@ -26,10 +26,21 @@ and merge it with a merge commit, not a squash, so the next update merges cleanl
 
 ## Releases
 
-This app has no release workflow of its own yet. The **Release** and **Tolgee
-Sync** workflows here are WeBuddhist's: their jobs run only in WeBuddhist's repo,
-and they are also disabled in this repo's GitHub Actions settings. Keep them off.
-Merging to `main` publishes nothing.
+Merging `develop` into `main` runs **Samye internal testing**
+(`.github/workflows/release-samye.yml`): it builds the Android app on the testing
+server and sends it to Google Play's internal testers. It never releases to the
+public; there is no workflow for that yet, nor for iOS.
+
+- **Version:** set it by hand in `brand/samye-taiwan/version.txt`. The build
+  number counts up by itself.
+- **Secrets:** the top of the workflow file lists them. If one is missing, the run
+  stops within seconds and names it.
+- While the app is a draft in Play Console, a build may arrive there as a draft
+  release, to publish by hand under Internal testing.
+
+The **Release** and **Tolgee Sync** workflows here are WeBuddhist's: their jobs
+run only in WeBuddhist's repo, and they are also disabled in this repo's GitHub
+Actions settings. Keep them off.
 
 The rest of this page is how **WeBuddhist** releases, kept as the model for ours.
 

@@ -399,14 +399,16 @@ and [`lib/core/config/router/README.md`](lib/core/config/router/README.md).
 
 ## 🚚 CI/CD (GitHub Actions)
 
-**This repo runs checks only:** the tests, and a web build that isn't published.
-The release and Tolgee sync workflows below are WeBuddhist's: their jobs run only
-in WeBuddhist's repo, and they are also disabled in this repo's settings. Samye Practice needs its own
-store listing and release workflow before it can ship.
+**This repo runs** the tests, a web build that isn't published, and
+`release-samye.yml`, which sends Samye Practice to Google Play's internal testers.
+The other release workflows and the Tolgee sync below are WeBuddhist's: their jobs
+run only in WeBuddhist's repo, and they are also disabled in this repo's settings.
+Samye Practice has no public release workflow yet.
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
 | `ci.yml` | PR into `develop` / `main` | Tolgee bridge check, ARB doctor, `flutter analyze`, `flutter test` |
+| `release-samye.yml` | push to `main` | Builds Samye Practice for Android against the **testing** server and uploads it to Play internal testing only. See [CONTRIBUTING.md](CONTRIBUTING.md#releases) |
 | `release-prod.yml` | push to `main` | Bumps the version (committed to `main`), builds `org.pecha.app` against the **testing** server, uploads to TestFlight + Play internal |
 | `release-prod.yml` | push a `vX.Y.Z` tag | Builds against the **prod** server, submits for App Store review (auto-release), Play production at 100%, GitHub Release. See [CONTRIBUTING.md](CONTRIBUTING.md) |
 | `build-android.yml` / `build-ios.yml` | called by `release-prod.yml` | Signed `org.pecha.app` build for one server; `.env.<server>` written by `ci/scripts/create_env_files.sh` (URLs in the script, keys from secrets) |
