@@ -121,3 +121,14 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy build/web --project-name=webuddhist-preview --branch=main --commit-dirty=true
+
+      # Samye Practice's own site, samye-practice.pages.dev (Pages project
+      # samye-practice, with its own LIBRARY_API_KEY secret). Called from
+      # release-samye.yml on a push to main.
+      - name: 🚀 Deploy to Cloudflare Pages (Samye)
+        if: github.repository == 'WeBuddhist/WeBuddhist-Samye-app' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build/web --project-name=samye-practice --branch=main --commit-dirty=true
