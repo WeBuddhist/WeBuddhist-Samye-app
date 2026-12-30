@@ -11,7 +11,7 @@ flutter run --flavor prod -t lib/main_staging.dart --dart-define-from-file=brand
 
 Without it the app builds as WeBuddhist, so existing commands, CI and tests work unchanged. The code reads every value through `lib/core/brand/brand.dart`; nothing else reads `brand.json`.
 
-An Android build also needs a Firebase file with a client for the brand's package name, `android/app/src/prod/google-services.json`: the one in this repo knows only WeBuddhist's, so the template and a new brand don't build for Android until their own is in place. Web builds and tests don't need it.
+An Android build also needs a Firebase file with a client for the brand's package name, `android/app/src/prod/google-services.json`: the one in this repo already has Samye Practice's, but the template and a new brand don't build for Android until their own is in place. Web builds and tests don't need it.
 
 ## Keys
 All keys are flat in `brand.json`. Text and colours are JSON strings, colours as `"0xAARRGGBB"`; numbers and `true`/`false` are plain JSON. Every brand file has exactly the keys of `webuddhist/brand.json`.

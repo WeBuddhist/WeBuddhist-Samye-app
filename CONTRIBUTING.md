@@ -28,8 +28,10 @@ and merge it with a merge commit, not a squash, so the next update merges cleanl
 
 Merging `develop` into `main` runs **Samye internal testing**
 (`.github/workflows/release-samye.yml`): it builds the Android app on the testing
-server and sends it to Google Play's internal testers. It never releases to the
-public; there is no workflow for that yet, nor for iOS.
+server and sends it to Google Play's internal testers. It also deploys the web
+app, on the testing server, to
+[samye-practice.pages.dev](https://samye-practice.pages.dev), which anyone with
+the address can open. There is no public store release yet, and no iOS build.
 
 - **Version:** set it by hand in `brand/samye-taiwan/version.txt`. The build
   number counts up by itself.
